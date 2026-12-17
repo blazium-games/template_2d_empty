@@ -20,6 +20,14 @@ jobs:
       - uses: blazium-engine/setup-blazium-engine@master
         with:
           version: latest
+      # A fresh checkout has no .godot/imported cache, so scenes that use imported textures,
+      # fonts, audio or glTF models fail to load until the project is imported once.
+      # glTF models can need a second pass on the first import.
+      - name: Import assets
+        run: |
+          Blazium --headless --path . --import > import.log 2>&1 || true
+          Blazium --headless --path . --import >> import.log 2>&1 || true
+          tail -n 20 import.log
       - name: Autowork
         run: |
           set +e
