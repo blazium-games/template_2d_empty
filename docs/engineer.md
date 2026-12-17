@@ -7,7 +7,10 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 ## Files
 
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
-- scenes/sheet.tscn is the follow-on scene.
+- scenes/sheet.tscn is the follow-on scene: a current Camera2D (SheetLens), a TileMapLayer island (Field), animated pixel sprites, and scenes/sheet_hud.tscn.
+- scenes/welcome.tscn and scripts/welcome.gd are the opener's welcome card on its own CanvasLayer. The presenter calls react("marked") or react("shut") on it if the node exists. Delete the Welcome node when you start building.
+- scenes/pause_veil.tscn and scripts/pause_veil.gd show "Paused" whenever the tree is paused.
+- assets/ holds the CC0 art, font, and sounds (see assets/CREDITS.md) and hub_theme.tres.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
 - scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
@@ -19,7 +22,7 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 
 ## Extend
 
-`zoom_ready(zoom)` rejects a zoom at or below 0. `scenes/sheet.tscn` requires a positive zoom. After that, add a sprite on the sheet.
+`zoom_ready(zoom)` rejects a zoom at or below 0. `scenes/sheet.tscn` requires a positive zoom. The sheet already has sprites and a tile island; replace them with your own.
 
 Change the rule first, then the scene, then the presenter. Add an Autowork test for the new reject. Run the name check before you save a new declaration.
 

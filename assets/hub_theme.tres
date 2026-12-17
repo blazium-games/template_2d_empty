@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="1_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.137, 0.11, 0.216, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.678, 0.255, 0.871, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 14
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 32
+Label/colors/font_color = Color(0.93, 0.9, 0.97, 1)
+Label/constants/line_spacing = 0
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
