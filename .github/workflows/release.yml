@@ -51,7 +51,9 @@ jobs:
 
   export:
     needs: test
-    runs-on: ubuntu-latest
+    # The export action installs wine-stable for the Windows icon step; Ubuntu 24.04 has no
+    # wine-stable package, so exports run on 22.04.
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
