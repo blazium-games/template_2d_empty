@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/welcome.gd" id="1_welcome"]
+[ext_resource type="Theme" path="res://assets/hub_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_soft.ogg" id="3_confirm"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/reject_soft.ogg" id="4_reject"]
+[ext_resource type="PackedScene" path="res://scenes/pause_veil.tscn" id="5_veil"]
+
+[node name="Welcome" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_welcome")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Card" type="PanelContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -205.0
+offset_right = 400.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Accent" type="ColorRect" parent="Screen/Card/Rows"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Hello" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+text = "Welcome to"
+
+[node name="Title" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "Empty 2D"
+
+[node name="Lead" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+text = "Your blank 2D root: nothing drawn yet, and no camera."
+
+[node name="Gap" type="Control" parent="Screen/Card/Rows"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NextHead" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+text = "Next step"
+
+[node name="Next" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+text = "Add a Camera2D to scenes/opener.tscn and tick Enabled."
+
+[node name="Lens" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+text = "Camera: none yet, so BootGuard reports it."
+
+[node name="Gap2" type="Control" parent="Screen/Card/Rows"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StepMark" type="Label" parent="Screen/Card/Rows"]
+layout_mode = 2
+text = "[ ] Space: mark the example sheet ready"
+
+[node name="StepOpen" type="Label" parent="Screen/Card/Rows"]
+modulate = Color(0.66, 0.61, 0.77, 1)
+layout_mode = 2
+text = "[ ] F or click: open scenes/sheet.tscn"
+
+[node name="Notice" type="Label" parent="Screen/Card/Rows"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Delete the Welcome node when you start building."
+modulate = Color(0.66, 0.61, 0.77, 1)
+
+[node name="Brand" type="Label" parent="Screen"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -56.0
+offset_right = -28.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.93, 0.9, 0.97, 1)
+theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/outline_size = 8
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Keys" type="Label" parent="Screen"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -56.0
+offset_right = 520.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.66, 0.61, 0.77, 1)
+text = "Esc pauses"
+
+[node name="ConfirmSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_confirm")
+volume_db = -10.0
+
+[node name="RejectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_reject")
+volume_db = -14.0
+
+[node name="PauseVeil" parent="." instance=ExtResource("5_veil")]

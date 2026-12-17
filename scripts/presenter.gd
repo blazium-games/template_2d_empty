@@ -13,8 +13,18 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leap"):
 		rules.mark_sheet_ready()
-	if event.is_action_pressed("primary") and rules.may_sheet():
-		_go("res://scenes/sheet.tscn")
+		_tell("marked")
+	if event.is_action_pressed("primary"):
+		if rules.may_sheet():
+			_go("res://scenes/sheet.tscn")
+		else:
+			_tell("shut")
+
+# The Welcome overlay is optional: delete it and the rules still work.
+func _tell(kind: String) -> void:
+	var welcome := get_node_or_null("Welcome")
+	if welcome != null and welcome.has_method("react"):
+		welcome.react(kind)
 
 func _go(next_path: String) -> void:
 	get_tree().change_scene_to_file(next_path)
