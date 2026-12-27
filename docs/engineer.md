@@ -55,4 +55,4 @@ blazium --headless --path . -s res://run_tests.gd
 python tools/check_names.py
 ```
 
-Empty 3D and Empty 2D print a missing-camera error on a real boot. That error must not fail the test process.
+The welcome card explains how to add a camera. BootGuard checks for a current camera on startup when the opener has other children or the welcome card is removed.

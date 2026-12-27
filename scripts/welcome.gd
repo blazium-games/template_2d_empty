@@ -26,7 +26,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var lens := get_viewport().get_camera_2d()
 	if lens == null:
-		lens_line.text = "Camera: none yet, so BootGuard reports it."
+		lens_line.text = "No camera yet. Add a Camera2D and enable it."
 		lens_line.modulate = WARN
 	else:
 		lens_line.text = "Camera: %s is current. Nice!" % lens.name

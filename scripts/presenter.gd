@@ -7,8 +7,6 @@ func _ready() -> void:
 	rules.zoom = 1.0
 	if not rules.zoom_ready(rules.zoom):
 		push_error("Empty 2D zoom must be positive.")
-	if not rules.lens_ready(get_viewport().get_camera_2d() != null):
-		push_error("Empty 2D has no current camera.")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leap"):
