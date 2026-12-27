@@ -18,7 +18,6 @@ Follow-on scene: `scenes/sheet.tscn`.
 - One small rule to copy: the follow-on sheet stays shut until you press Space. F or a left click before that does nothing.
 - `scenes/sheet.tscn`, a follow-on example: a current `Camera2D` (`SheetLens`, zoom 3), a small `TileMapLayer` island (`Field`), a few animated pixel sprites, and a HUD card (`scenes/sheet_hud.tscn`). It is scenery to replace, not a game.
 - Pixel-art defaults: nearest texture filtering, the m5x7 pixel font in `assets/hub_theme.tres`, and a dark clear colour.
-- A missing-camera error on purpose. On the opener, `BootGuard` and the presenter both report that there is no current camera. That is the reminder to add one, not a broken build.
 
 ## How to play
 

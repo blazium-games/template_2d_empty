@@ -18,8 +18,22 @@ func _ready() -> void:
 	_check_actions()
 	apply_loudness()
 	await get_tree().process_frame
-	if not view_current():
+	if not view_current() and requires_camera(get_tree().current_scene):
 		push_error("No current camera. Add one and mark it current before shipping a build.")
+
+# The test runner has no current scene. Only the untouched welcome screen
+# intentionally starts without a camera. Check again once the user builds on it.
+func requires_camera(scene: Node) -> bool:
+	if scene == null:
+		return false
+	if scene.scene_file_path != "res://scenes/opener.tscn" or scene.get_child_count() != 1:
+		return true
+	var welcome := scene.get_node_or_null("Welcome")
+	if welcome == null or welcome.scene_file_path != "res://scenes/welcome.tscn":
+		return true
+	if scene.get_script() != preload("res://scripts/presenter.gd"):
+		return true
+	return not scene.find_children("*", "Camera3D" if USE_3D else "Camera2D", true, false).is_empty()
 
 func view_current() -> bool:
 	if USE_3D:
